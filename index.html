@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>スライドパズル</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">スライドパズル</h1>
+    <p class="subtitle">タイルを動かして数字を順番に並べよう</p>
+
+    <section class="hud">
+      <div class="stat">
+        <span class="stat-label">手数</span>
+        <span id="moves" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">タイム</span>
+        <span id="time" class="stat-value">00:00</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <label class="size-control">
+        盤面サイズ
+        <select id="size">
+          <option value="3">3 × 3</option>
+          <option value="4" selected>4 × 4</option>
+          <option value="5">5 × 5</option>
+        </select>
+      </label>
+      <button id="shuffle" class="btn btn-primary">シャッフル</button>
+    </section>
+
+    <div id="board" class="board" aria-label="パズル盤面"></div>
+
+    <p class="hint">クリック / タップ、または矢印キーでタイルを動かせます</p>
+  </main>
+
+  <div id="win" class="win-overlay hidden">
+    <div class="win-card">
+      <h2>🎉 クリア！</h2>
+      <p id="win-stats"></p>
+      <button id="play-again" class="btn btn-primary">もう一度</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
